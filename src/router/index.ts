@@ -48,11 +48,12 @@ export function makeRouter(history: RouterHistory = createWebHistory()) {
   // If the route has meta.organiserOnly and the session is not an organiser,
   // redirect to { name: "events", query: { denied: "1" } }.
   router.beforeEach((to) => {
-    const session = useSessionStore();
-    if (to.meta.organiserOnly && !session.isOrganiser){
-        return{ name: "events", query: { denied: "1"}}   
-    }
-  });
+  if (!to.meta.organiserOnly) return;      // most routes: no store needed
+  const session = useSessionStore();       // only here, for /events/new
+  if (!session.isOrganiser) {
+    return { name: "events", query: { denied: "1" } };
+  }
+});
 
   return router;
 }
