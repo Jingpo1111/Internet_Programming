@@ -30,9 +30,26 @@ export const useBookingsStore = defineStore("bookings", () => {
   //      add the booking at the start of `bookings`. Return the booking.
   // Question: what goes wrong if step 2 succeeds and step 3 fails? (We fix this properly in week 7.)
   async function book(event: CampusEvent, input: BookingInput): Promise<Booking> {
-    void [event, input, seatsLeft, ApiError, eventsApi];
-    throw new Error("TODO D1: book() is not implemented");
+  // D1: check seats before calling the API
+  if (input.seats > seatsLeft(event)) {
+    throw new ApiError(409, "Not enough seats left.");
   }
+
+  // D2: create the booking
+  const booking = await bookingsApi.create({
+    ...input,
+    eventId: event.id,
+    createdAt: new Date().toISOString(),
+  });
+
+  // D3: update the event's seat count
+  const updated = await eventsApi.setBooked(event.id, event.booked + input.seats);
+
+  // D4: update both stores and return
+  useEventsStore().replace(updated);
+  bookings.value.unshift(booking);
+  return booking;
+}
 
   async function cancel(booking: Booking) {
     const events = useEventsStore();

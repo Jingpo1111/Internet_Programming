@@ -20,7 +20,7 @@ export const routes = [
   },
   //   /events/:id    name "event-detail"  EventDetailPage   props: true, and only digits: ":id(\\d+)"
   {
-    path : "/events/:id",
+    path: "/events/:id(\\d+)",
     name: "event-detail",
     component: ()=> import("../pages/EventDetailPage.vue"),
     props: true

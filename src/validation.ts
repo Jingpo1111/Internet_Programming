@@ -17,7 +17,7 @@ export function validateBooking(form: BookingInput, seatsLeft: number): FormErro
     if (!EMAIL.test(form.email.trim()))errors.email="Enter a valid email address.";
   const max = Math.min(MAX_SEATS_PER_BOOKING,seatsLeft);
     if (!Number.isInteger(form.seats) || form.seats<1)errors.seats="Book at least 1 seat.";
-    else if (form.seats>max)errors.seats=`You can book at most ${max} seats.`;
+    else if (form.seats > max) errors.seats = `You can book at most ${max} ${max === 1 ? "seat" : "seats"}.`;
   return errors;
 }
 
